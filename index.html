@@ -1345,11 +1345,12 @@ function render() {
   var ivaAmt         = subtotalConIVA / 1.12 * 0.12;
   var subtotalSinIVA = subtotalConIVA - ivaAmt;
 
-  var lineRows = lines.map(function(l) {
+  var lineRows = lines.map(function(l, idx) {
     var displayUnit = l.isMuro && l.precioM2 ? fmtQ(l.precioM2) : fmtQ(l.unit);
+    var descPrefix = idx === 0 ? 'metros lineales ' : '';
     return '<tr>' +
       '<td>' + l.qty + '</td>' +
-      '<td><div class="td-desc-main">metros lineales ' + (l.desc || '&mdash;') + '</div></td>' +
+      '<td><div class="td-desc-main">' + descPrefix + (l.desc || '&mdash;') + '</div></td>' +
       '<td>' + (l.height || '—') + '</td>' +
       '<td class="td-unit">' + (l.m2 || '—') + '</td>' +
       '<td>' + displayUnit + '</td>' +
